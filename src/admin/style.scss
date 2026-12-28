@@ -1,0 +1,19 @@
+.jcore-viesti-admin {
+	max-width: 960px;
+
+	.components-card {
+		margin-top: 16px;
+	}
+
+	form {
+		display: grid;
+		gap: 16px;
+		justify-items: start;
+		margin-top: 24px;
+
+		> .components-base-control {
+			width: 100%;
+			max-width: 480px;
+		}
+	}
+}
