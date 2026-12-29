@@ -3,7 +3,7 @@
  * Plugin Name:       JCORE Viesti
  * Plugin URI:        https://github.com/JCO-Digital/jcore-viesti
  * Description:       Sends all of the site's mail through J&Co Digital's mail router.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 6.7
  * Requires PHP:      8.2
  * Author:            J&Co Digital Oy
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // foonver rewrites this along with the header on every release.
-define( 'JCORE_VIESTI_VERSION', '0.1.0' );
+define( 'JCORE_VIESTI_VERSION', '0.2.0' );
 define( 'JCORE_VIESTI_FILE', __FILE__ );
 define( 'JCORE_VIESTI_PATH', plugin_dir_path( __FILE__ ) );
 define( 'JCORE_VIESTI_URL', plugin_dir_url( __FILE__ ) );
