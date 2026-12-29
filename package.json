@@ -1,6 +1,6 @@
 {
   "name": "jcore-viesti",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Sends all of the site's mail through J&Co Digital's mail router.",
   "author": "J&Co Digital Oy <support@jco.fi>",
   "license": "GPL-2.0-or-later",
