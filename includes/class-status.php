@@ -61,12 +61,14 @@ final class Status {
 	 */
 	public static function wp_mail_replaced_by(): string {
 		$file = (string) ( new \ReflectionFunction( 'wp_mail' ) )->getFileName();
-		$file = wp_normalize_path( $file );
-		if ( wp_normalize_path( ABSPATH . WPINC . '/pluggable.php' ) === $file ) {
+		// PHP reports the real path, but ABSPATH can go through a symlink, as on
+		// WP Engine.
+		$root = (string) realpath( ABSPATH );
+		if ( realpath( ABSPATH . WPINC . '/pluggable.php' ) === realpath( $file ) ) {
 			return '';
 		}
 
-		return str_replace( wp_normalize_path( ABSPATH ), '', $file );
+		return ltrim( str_replace( wp_normalize_path( $root ), '', wp_normalize_path( $file ) ), '/' );
 	}
 
 	/**

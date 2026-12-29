@@ -44,6 +44,12 @@ function received( string $subject, bool $expected = true ): ?array {
 $GLOBALS['args'] = $args;
 
 switch ( $args[0] ) {
+	case 'symlink':
+		ok( realpath( ABSPATH ) !== rtrim( ABSPATH, '/' ), 'WordPress runs through a symlink', ABSPATH );
+		$file = Status::wp_mail_replaced_by();
+		ok( $args[1] === $file, 'knows which file has wp_mail()', $file );
+		break;
+
 	case 'standby':
 		$s = Status::get();
 		ok( ! $s['enabled'] && $s['connected'] && 'wp-config' === $s['key_storage'], 'connected but in standby', $s );
