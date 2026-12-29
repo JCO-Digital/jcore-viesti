@@ -66,7 +66,12 @@ wp jcore-viesti enrol "$(code "$site")" --router="$MAILCTL_URL"
 [ "$(wp config get JCORE_VIESTI_KEY | cut -c1-4)" = mrs_ ]
 wp jcore-viesti test ok@x.fi
 check standby
+docker exec "$id-wp" ln -s /var/www/html /tmp/linked
+linked() { docker exec -w /tmp "$id-wp" wp --path=/tmp/linked eval-file /var/www/html/wp-content/plugins/jcore-viesti/tests/e2e.php symlink "$1"; }
+wp eval 'update_option( "mailgun", array( "useAPI" => "1", "apiKey" => "x", "domain" => "example.com" ) );'
+linked wp-content/plugins/mailgun/includes/wp-mail-api.php
 wp plugin deactivate mailgun --quiet
+linked ''
 wp jcore-viesti enable
 
 step "production mail"
